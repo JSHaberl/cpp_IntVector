@@ -70,4 +70,9 @@ namespace intvector {
 
         return Vector(newarr, combinedSize);
     }
+
+    Vector& Vector::operator=(Vector& other) {
+        copy(other.array_, other.size_);
+        return *this;
+    }
 }

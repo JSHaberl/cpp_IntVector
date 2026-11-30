@@ -175,7 +175,7 @@ TEST_CASE("Modification with push_back(), pop_back() and copy()", "[Vector][Modi
     }
 }
 
-TEST_CASE("Addition with operator+", "[Vector][Operators]") {
+TEST_CASE("Addition with operator+ and copying with operator=", "[Vector][Operators]") {
     int a_data[] = {1, 2, 3};
     int b_data[] = {4, 5};
     Vector a(a_data, 3);
@@ -206,5 +206,14 @@ TEST_CASE("Addition with operator+", "[Vector][Operators]") {
             REQUIRE(res1.at(i) == a.at(i));
             REQUIRE(res2.at(i) == a.at(i));
         }
+    }
+
+    SECTION("Copying a vector to another with operator=") {
+        Vector c;
+        c = a;
+        REQUIRE(c.size() == a.size());
+        REQUIRE(c.at(0) == a.at(0));
+        REQUIRE(c.at(1) == a.at(1));
+        REQUIRE(c.at(2) == a.at(2));
     }
 }

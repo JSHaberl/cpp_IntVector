@@ -15,6 +15,7 @@ namespace intvector {
             void push_back(int num);
             bool empty() const {return size_ == 0;};
             Vector operator+(Vector& other) const;
+            Vector& operator=(Vector& other);
             int operator[](int index) const {return this->at(index);}
             void copy(int* arr, size_t size = 0);
             void resize(size_t cap, int fill = 0);

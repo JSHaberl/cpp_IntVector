@@ -14,6 +14,7 @@ classDiagram
             +push_back(int num) void
             +empty() bool
             +operator+(Vector& other) Vector
+            +operatior=(Vector& other) Vector&
             +operator[](int index) int
             +copy(int* arr, size_t size = 0) void
             +~Vector()
